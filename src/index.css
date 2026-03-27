@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@300;400;600;800&display=swap');
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  font-family: 'Manrope', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+h1, h2 { font-family: 'Syne', sans-serif; text-transform: uppercase; }
+
+/* Sticky Sections */
+.sticky-section {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: 0 -10px 60px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent 50%); z-index: 1;
+}
+
+/* --- שיפור הפריסה של עמוד ה"פירמה" --- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* חלוקה שווה ומאוזנת */
+  gap: 120px; /* רווח גדול לנשימה */
+  max-width: 1300px;
+  width: 90%;
+  margin: 0 auto;
+  align-items: center; /* מירכוז אנכי */
+}
+
+/* עיצוב הרשימה החדש */
+.stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px; /* רווח בין הפריטים */
+}
+
+.stat-item {
+  position: relative;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+  transition: 0.3s;
+}
+
+.stat-item:hover {
+  transform: translateX(10px);
+  border-bottom-color: #000;
+}
+
+.stat-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  z-index: 2;
+  position: relative;
+}
+
+/* המספרים האדריכליים הגדולים */
+.stat-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 4rem; /* ענק */
+  font-weight: 800;
+  line-height: 0.8;
+  color: transparent; /* שקוף */
+  -webkit-text-stroke: 1px #ddd; /* רק קו מתאר */
+  position: absolute;
+  top: -20px;
+  right: 0;
+  opacity: 0.5;
+  transition: 0.3s;
+  z-index: 0;
+}
+
+.stat-item:hover .stat-number {
+  color: #000; /* הופך לשחור בהובר */
+  -webkit-text-stroke: 0px;
+  opacity: 0.1; /* שקיפות עדינה */
+}
+
+.stat-label {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #000;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+/* כפתור קרא עוד */
+.read-more-btn {
+  background: none;
+  border: 2px solid #000;
+  color: #000;
+  padding: 12px 30px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 30px;
+  transition: 0.3s;
+}
+.read-more-btn:hover {
+  background: #000;
+  color: white;
+}
+
+/* שאר העיצוב (הקיים שלך) */
+.project-content-container { position: absolute; bottom: 10vh; left: 5vw; z-index: 2; max-width: 700px; }
+.project-title { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.9; font-weight: 800; margin: 0 0 20px 0; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.project-details { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; color: #ccc; font-weight: 600; }
+.project-description { font-size: 1.3rem; line-height: 1.6; color: #ddd; font-weight: 300; max-width: 600px; text-shadow: 0 5px 10px rgba(0,0,0,0.5); }
+.giant-input { width: 100%; background: transparent; border: none; border-bottom: 1px solid #666; padding: 20px 0; font-size: 1.5rem; color: white; outline: none; transition: 0.3s; }
+.giant-input:focus { border-bottom: 3px solid white; }
+.btn-white { background: white; color: black; border: none; padding: 15px 45px; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: 0.3s; letter-spacing: 1px; }
+.btn-white:hover { background: #002147; color: white; }
+.extra-content { margin-top: 20px; color: #444; font-size: 1.05rem; line-height: 1.6; overflow: hidden; }
+
+/* --- חדש: הגדרות לפיצול עמוד יצירת קשר --- */
+.contact-container {
+  width: 90%;
+  max-width: 1300px; /* תואם לעמוד האודות */
+  display: grid;
+  grid-template-columns: 1.2fr 1fr; /* צד שמאל קצת יותר גדול */
+  gap: 100px;
+  align-items: center;
+}
+
+.contact-left {
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.contact-right {
+  display: flex; flex-direction: column; justify-content: center;
+  border-left: 1px solid #333; /* קו הפרדה */
+  padding-left: 60px;
+  height: 80%; /* גובה הקו */
+  min-height: 400px;
+}
+
+/* עיצוב פרטי הקשר בצד ימין */
+.contact-info-block {
+  margin-bottom: 50px;
+}
+
+.contact-label {
+  font-size: 0.8rem;
+  color: #666;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.contact-value {
+  font-size: 1.2rem;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+.contact-phone {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.5rem;
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+  display: block;
+}
+
+.contact-credit {
+  margin-top: auto; /* דוחף למטה */
+  font-size: 0.75rem;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact-credit a { color: #888; text-decoration: none; }
+.contact-credit a:hover { color: white; }
